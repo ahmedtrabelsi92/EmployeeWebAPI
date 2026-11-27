@@ -9,7 +9,8 @@ POST {{EmployeeWebAPI_HostAddress}}/api/employees
 Content-Type: application/json
 
 {
-  "name": "Ahmed Trabelsi",
+  "firstName": "Ahmed",
+  "lastName": "Trabelsi",
   "email": "ahmed.trabelsi@example.com",
   "departmentId": 1
 }

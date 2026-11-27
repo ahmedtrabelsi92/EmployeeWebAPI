@@ -29,7 +29,7 @@ namespace EmployeeWebAPI.Controllers
         {
             var employee = await _context.Employees
                 .Include(e => e.Department)
-                .FirstOrDefaultAsync(e => e.Id == id);
+                .FirstOrDefaultAsync(e => e.EmployeeId == id);
 
             if (employee == null)
             {
@@ -46,14 +46,14 @@ namespace EmployeeWebAPI.Controllers
             _context.Employees.Add(employee);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction(nameof(GetEmployee), new { id = employee.Id }, employee);
+            return CreatedAtAction(nameof(GetEmployee), new { id = employee.EmployeeId }, employee);
         }
 
         // PUT: api/Employees/5
         [HttpPut("{id}")]
         public async Task<IActionResult> PutEmployee(int id, Employee employee)
         {
-            if (id != employee.Id)
+            if (id != employee.EmployeeId)
             {
                 return BadRequest();
             }
@@ -66,7 +66,7 @@ namespace EmployeeWebAPI.Controllers
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!_context.Employees.Any(e => e.Id == id))
+                if (!_context.Employees.Any(e => e.EmployeeId == id))
                 {
                     return NotFound();
                 }
