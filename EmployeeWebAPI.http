@@ -1,6 +1,17 @@
 @EmployeeWebAPI_HostAddress = http://localhost:5287
 
-GET {{EmployeeWebAPI_HostAddress}}/weatherforecast/
+### 1. Obtenir tous les employés (GET)
+GET {{EmployeeWebAPI_HostAddress}}/api/employees
 Accept: application/json
+
+### 2. Ajouter un nouvel employé (POST)
+POST {{EmployeeWebAPI_HostAddress}}/api/employees
+Content-Type: application/json
+
+{
+  "name": "Ahmed Trabelsi",
+  "email": "ahmed.trabelsi@example.com",
+  "departmentId": 1
+}
 
 ###
